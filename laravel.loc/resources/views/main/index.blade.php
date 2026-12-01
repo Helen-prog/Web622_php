@@ -7,14 +7,8 @@
 @section('content')
 <h1>{{ $title }}</h1>
 
-@for($i = 1; $i <= 10; $i++)
-    @if ($i == 5)
-        @continue
-    @endif
-    {{ $i }} <br>
-    @if($i == 8)
-        @break
-    @endif
-@endfor
+@foreach($users as $user)
+    <span>{{ $user->id }}. {{ $user->name }} - {{ $user->email }}</span><br>
+@endforeach
 
 @endsection

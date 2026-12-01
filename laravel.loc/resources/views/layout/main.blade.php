@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- <title>{{ $title ?? 'Default title from layout' }}</title> -->
     <title>@yield('title', 'Default title')</title>
+    <link rel="stylesheet" href="{{ asset('main.css') }}">
 </head>
 
 <body>
@@ -24,6 +25,8 @@
     </div>
 
     @include('layout.incs.footer', ['test' => 'Hello from layout'])
+
+    <script src="{{ asset('js/script.js') }}"></script>
 </body>
 
 </html>
