@@ -1,21 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>{{ $post->title }}</title>
-</head>
-<body>
-    <div>
-        <a href="{{ route('posts.index') }}">Назад к постам</a>
+@extends('layouts.app')
 
-        <div>
-            <h1>{{ $post->title }}</h1>
-            <p>{{ $post->published_at?->format('d.m.Y') }}</p>
+@section('title', 'Отдельний пост')
+
+@section('content')
+
+<div class="blog-article-container blog-container">
+            
+            <!-- Ссылка возврата к списку -->
+            <a href="{{ route('blog.index') }}" class="blog-back-link">&larr; Назад к постам</a>
+
+            <!-- Карточка полной статьи -->
+            <article class="blog-article">
+                <header class="blog-article-header">
+                    <div class="blog-article-meta">
+                        <time datetime="2025-10-31">{{ optional($post->published_at ?? $post->created_at)->format('d.m.Y') }}</time>
+                        <span class="meta-dot">&bull;</span>
+                        <span>Admin</span>
+                    </div>
+                    <h1 class="blog-article-title">
+                        {{ $post->title }}
+                    </h1>
+                    <br>
+                    @if ($post->image)
+                        <div>
+                            <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}" width="100%">
+                        </div>
+                    @endif
+                </header>
+
+                <!-- Вводный абзац (краткое описание) -->
+                <p class="blog-article-lead">
+                   {{ $post->excerpt }}
+                </p>
+
+                <!-- Основной текст статьи -->
+                <div class="blog-article-body">
+                   {!! $post->body !!}
+                </div>
+
+                <!-- Нижняя панель статьи -->
+                <footer class="blog-article-footer">
+                    <a href="{{ route('blog.index') }}" class="btn-read-more">&larr; Все посты</a>
+                </footer>
+            </article>
+
         </div>
 
-        <div>{!! nl2br(e($post->body)) !!}</div>
-    </div>
-</body>
-</html>
+@endsection
